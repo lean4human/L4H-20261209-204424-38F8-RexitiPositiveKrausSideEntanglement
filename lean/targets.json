@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204424-38F8-RexitiPositiveKrausSideEntanglement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H=\\mathbb C^d$ be the channel system and $A=\\mathbb C^a$ an ancilla, with $d,a\\ge 1$. For each $j\\in\\{1,2\\}$, suppose that a quantum channel $\\Phi_j$ on $H$ has a finite Kraus representation\n$$\n\\Phi_j(X)=\\sum_{i=1}^{n_j} K_{j,i}XK_{j,i}^{\\dagger},\n\\qquad K_{j,i}\\succeq 0,\\qquad\n\\sum_{i=1}^{n_j} K_{j,i}^{\\dagger}K_{j,i}=I_H.\n$$\nThere is one use of the unknown channel, with prior probability $1/2$ for each channel. For a density matrix $\\omega$ and a binary measurement $\\{E,I-E\\}$, with $E$ assigned to the first channel, the success probability for a pair $\\Psi_1,\\Psi_2$ is\n$$\nP(\\omega,E;\\Psi_1,\\Psi_2)=\n\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl(E\\Psi_1(\\omega)\\bigr)\n+\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl((I-E)\\Psi_2(\\omega)\\bigr).\n$$\nDoes every assisted strategy $(\\rho,M)$ on $A\\otimes H$ admit an unassisted strategy $(\\sigma,N)$ on $H$ with\n$$\nP(\\rho,M;\\mathrm{id}_A\\otimes\\Phi_1,\\mathrm{id}_A\\otimes\\Phi_2)\n\\le P(\\sigma,N;\\Phi_1,\\Phi_2)?\n$$",
+          "title": "Rexiti–Memarzadeh–Mancini’s no-advantage conjecture for positive Kraus representations",
+          "value": "The conjecture asks whether the polar factors of a chosen Kraus representation can rule out an improvement in the optimal success probability from an entangled probe."
+        },
+        "zh": {
+          "statement": "设信道系统为 $H=\\mathbb C^d$，辅助系统为 $A=\\mathbb C^a$，其中 $d,a\\ge 1$。对每个 $j\\in\\{1,2\\}$，设 $H$ 上的量子信道 $\\Phi_j$ 具有有限 Kraus 表示\n$$\n\\Phi_j(X)=\\sum_{i=1}^{n_j} K_{j,i}XK_{j,i}^{\\dagger},\n\\qquad K_{j,i}\\succeq 0,\\qquad\n\\sum_{i=1}^{n_j} K_{j,i}^{\\dagger}K_{j,i}=I_H.\n$$\n未知信道只使用一次，两个信道的先验概率均为 $1/2$。给定密度矩阵 $\\omega$ 和二元测量 $\\{E,I-E\\}$，将结果 $E$ 判为第一个信道时，区分一对信道 $\\Psi_1,\\Psi_2$ 的成功概率为\n$$\nP(\\omega,E;\\Psi_1,\\Psi_2)=\n\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl(E\\Psi_1(\\omega)\\bigr)\n+\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl((I-E)\\Psi_2(\\omega)\\bigr).\n$$\n对 $A\\otimes H$ 上的每个辅助策略 $(\\rho,M)$，是否都存在 $H$ 上的无辅助策略 $(\\sigma,N)$，使得\n$$\nP(\\rho,M;\\mathrm{id}_A\\otimes\\Phi_1,\\mathrm{id}_A\\otimes\\Phi_2)\n\\le P(\\sigma,N;\\Phi_1,\\Phi_2)?\n$$",
+          "title": "Rexiti–Memarzadeh–Mancini 关于正半定 Kraus 表示下辅助纠缠无优势的猜想",
+          "value": "本猜想问，能否根据一组 Kraus 表示的极分解，排除纠缠探针提高最优信道区分成功率的可能性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Milajiguli Rexiti",
+          "Laleh Memarzadeh",
+          "Stefano Mancini"
+        ],
+        "locator": "Section 7, “Concluding remarks”, arXiv v2 p. 17, closing paragraph on side entanglement. “In contrast, if all Kraus operators have simply the identity as unitary part in the polar decomposition, there is no benefit from side entanglement.”",
+        "path": "README.md",
+        "prior_credit": "Rexiti, Memarzadeh, and Mancini pose the conjecture in Section 7. Section 6 gives the authors’ no-advantage argument for their phase-damping model. The fixed TrureTuring declaration gives a counterexample to the general conjecture with two qubit channels, a qubit ancilla, and four positive definite Kraus operators per channel.",
+        "revision": "8ec84650a26a3f76d1a7c42c9d62baab97870087",
+        "sha256": "32c7291d19aabc82e3a2d59a126ab2bc1afd179bfe957ce90e1902e68f66f993"
+      },
+      "state": "preparing",
+      "target_digest": "db1408137768b78b5b4a0fe41ef9424f5c696366540c77df8f474563306627f2"
+    }
+  }
 }

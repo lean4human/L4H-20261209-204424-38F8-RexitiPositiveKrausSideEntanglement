@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H=\\mathbb C^d$ be the channel system and $A=\\mathbb C^a$ an ancilla, with $d,a\\ge 1$. For each $j\\in\\{1,2\\}$, suppose that a quantum channel $\\Phi_j$ on $H$ has a finite Kraus representation",
+      "id": "finite-complex-systems",
+      "lean_fragment": "  ∀ (d a n₁ n₂ : ℕ), 0 < d → 0 < a →\n    ∀ (K₁ : Fin n₁ → RexitiMatrix (Fin d)) (K₂ : Fin n₂ → RexitiMatrix (Fin d)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H=\\mathbb C^d$ be the channel system and $A=\\mathbb C^a$ an ancilla, with $d,a\\ge 1$. For each $j\\in\\{1,2\\}$, suppose that a quantum channel $\\Phi_j$ on $H$ has a finite Kraus representation\n$$\n\\Phi_j(X)=\\sum_{i=1}^{n_j} K_{j,i}XK_{j,i}^{\\dagger},\n\\qquad K_{j,i}\\succeq 0,\\qquad\n\\sum_{i=1}^{n_j} K_{j,i}^{\\dagger}K_{j,i}=I_H.\n$$",
+      "id": "positive-kraus-channels",
+      "lean_fragment": "    ∀ (K₁ : Fin n₁ → RexitiMatrix (Fin d)) (K₂ : Fin n₂ → RexitiMatrix (Fin d)),\n    (∀ i, (K₁ i).PosSemidef) → (∀ i, (K₂ i).PosSemidef) →\n    (∑ i, (K₁ i)ᴴ * K₁ i) = 1 → (∑ i, (K₂ i)ᴴ * K₂ i) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A square Kraus operator admits the identity as a unitary polar factor exactly when it is positive semidefinite, including the singular case. Each channel must have a Kraus representation with this property, and the two representations may have different lengths. A density matrix is positive semidefinite with trace one. A binary measurement effect satisfies $0\\preceq E\\preceq I$ on the output system. The ancilla is left unchanged by the channel. The probe has no energy constraint.",
+      "id": "density-and-effects",
+      "lean_fragment": "def rexitiDensity {ι : Type} [Fintype ι] [DecidableEq ι] (ρ : RexitiMatrix ι) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\ndef rexitiEffect {ι : Type} [Fintype ι] [DecidableEq ι] (M : RexitiMatrix ι) : Prop :=\n  M.PosSemidef ∧ (1 - M).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is one use of the unknown channel, with prior probability $1/2$ for each channel. For a density matrix $\\omega$ and a binary measurement $\\{E,I-E\\}$, with $E$ assigned to the first channel, the success probability for a pair $\\Psi_1,\\Psi_2$ is\n$$\nP(\\omega,E;\\Psi_1,\\Psi_2)=\n\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl(E\\Psi_1(\\omega)\\bigr)\n+\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl((I-E)\\Psi_2(\\omega)\\bigr).\n$$",
+      "id": "equal-prior-success",
+      "lean_fragment": "noncomputable def rexitiSuccess {ι : Type} [Fintype ι] [DecidableEq ι] {n₁ n₂ : ℕ}\n    (K₁ : Fin n₁ → RexitiMatrix ι) (K₂ : Fin n₂ → RexitiMatrix ι)\n    (ρ M : RexitiMatrix ι) : ℝ :=\n  (1 / 2 : ℝ) * (M * rexitiKrausOutput K₁ ρ).trace.re +\n    (1 / 2 : ℝ) * ((1 - M) * rexitiKrausOutput K₂ ρ).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every assisted strategy $(\\rho,M)$ on $A\\otimes H$ admit an unassisted strategy $(\\sigma,N)$ on $H$ with\n$$\nP(\\rho,M;\\mathrm{id}_A\\otimes\\Phi_1,\\mathrm{id}_A\\otimes\\Phi_2)\n\\le P(\\sigma,N;\\Phi_1,\\Phi_2)?\n$$",
+      "id": "ancilla-lift-and-domination",
+      "lean_fragment": "    ∀ (ρ M : RexitiMatrix (Fin a × Fin d)), rexitiDensity ρ → rexitiEffect M →\n      ∃ (σ N : RexitiMatrix (Fin d)), rexitiDensity σ ∧ rexitiEffect N ∧\n        rexitiSuccess (fun i => rexitiLiftKraus a (K₁ i))\n          (fun i => rexitiLiftKraus a (K₂ i)) ρ M ≤ rexitiSuccess K₁ K₂ σ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In contrast, if all Kraus operators have simply the identity as unitary part in the polar decomposition, there is no benefit from side entanglement.",
+      "id": "section-seven-no-advantage",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d a n₁ n₂ : ℕ), 0 < d → 0 < a →\n    ∀ (K₁ : Fin n₁ → RexitiMatrix (Fin d)) (K₂ : Fin n₂ → RexitiMatrix (Fin d)),\n    (∀ i, (K₁ i).PosSemidef) → (∀ i, (K₂ i).PosSemidef) →\n    (∑ i, (K₁ i)ᴴ * K₁ i) = 1 → (∑ i, (K₂ i)ᴴ * K₂ i) = 1 →\n    ∀ (ρ M : RexitiMatrix (Fin a × Fin d)), rexitiDensity ρ → rexitiEffect M →\n      ∃ (σ N : RexitiMatrix (Fin d)), rexitiDensity σ ∧ rexitiEffect N ∧\n        rexitiSuccess (fun i => rexitiLiftKraus a (K₁ i))\n          (fun i => rexitiLiftKraus a (K₂ i)) ρ M ≤ rexitiSuccess K₁ K₂ σ N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ec84650a26a3f76d1a7c42c9d62baab97870087",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes a finite-dimensional, equal-prior comparison without an energy constraint. Each assisted input and binary effect must have a system-only strategy with at least its success probability.",
+      "credit": "Milajiguli Rexiti, Laleh Memarzadeh, and Stefano Mancini posed the general assertion in Section 7 and gave the phase-damping argument in Section 6. TrureTuring supplied the later qubit refutation at the fixed revision.",
+      "motivation": "For one use of an unknown quantum channel drawn from two candidates, the Kraus polar condition is a proposed criterion for ruling out an improvement from an entangled probe.",
+      "statement": "Let $H=\\mathbb C^d$ be the channel system and $A=\\mathbb C^a$ an ancilla, with $d,a\\ge 1$. For each $j\\in\\{1,2\\}$, suppose that a quantum channel $\\Phi_j$ on $H$ has a finite Kraus representation\n$$\n\\Phi_j(X)=\\sum_{i=1}^{n_j} K_{j,i}XK_{j,i}^{\\dagger},\n\\qquad K_{j,i}\\succeq 0,\\qquad\n\\sum_{i=1}^{n_j} K_{j,i}^{\\dagger}K_{j,i}=I_H.\n$$\nThere is one use of the unknown channel, with prior probability $1/2$ for each channel. For a density matrix $\\omega$ and a binary measurement $\\{E,I-E\\}$, with $E$ assigned to the first channel, the success probability for a pair $\\Psi_1,\\Psi_2$ is\n$$\nP(\\omega,E;\\Psi_1,\\Psi_2)=\n\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl(E\\Psi_1(\\omega)\\bigr)\n+\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl((I-E)\\Psi_2(\\omega)\\bigr).\n$$\nDoes every assisted strategy $(\\rho,M)$ on $A\\otimes H$ admit an unassisted strategy $(\\sigma,N)$ on $H$ with\n$$\nP(\\rho,M;\\mathrm{id}_A\\otimes\\Phi_1,\\mathrm{id}_A\\otimes\\Phi_2)\n\\le P(\\sigma,N;\\Phi_1,\\Phi_2)?\n$$",
+      "title": "Rexiti–Memarzadeh–Mancini’s no-advantage conjecture for positive Kraus representations"
+    },
+    "zh": {
+      "contribution": "Lean 在有限维、等先验及无能量约束的条件下逐一比较辅助策略。每组联合输入态与二元效应都须有一组仅在信道系统上、成功率至少相同的策略。",
+      "credit": "Milajiguli Rexiti、Laleh Memarzadeh 与 Stefano Mancini 在第 7 节提出一般断言，在第 6 节给出相位阻尼模型的论证。后续量子比特反例归于所引固定版本的 TrureTuring 声明。",
+      "motivation": "二元信道区分衡量只使用一次未知信道时识别信道的机会。原文提出用一组 Kraus 算子的极分解因子判断辅助纠缠是否能提升最优成功率。",
+      "statement": "设信道系统为 $H=\\mathbb C^d$，辅助系统为 $A=\\mathbb C^a$，其中 $d,a\\ge 1$。对每个 $j\\in\\{1,2\\}$，设 $H$ 上的量子信道 $\\Phi_j$ 具有有限 Kraus 表示\n$$\n\\Phi_j(X)=\\sum_{i=1}^{n_j} K_{j,i}XK_{j,i}^{\\dagger},\n\\qquad K_{j,i}\\succeq 0,\\qquad\n\\sum_{i=1}^{n_j} K_{j,i}^{\\dagger}K_{j,i}=I_H.\n$$\n未知信道只使用一次，两个信道的先验概率均为 $1/2$。给定密度矩阵 $\\omega$ 和二元测量 $\\{E,I-E\\}$，将结果 $E$ 判为第一个信道时，区分一对信道 $\\Psi_1,\\Psi_2$ 的成功概率为\n$$\nP(\\omega,E;\\Psi_1,\\Psi_2)=\n\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl(E\\Psi_1(\\omega)\\bigr)\n+\\tfrac12\\operatorname{Re}\\operatorname{Tr}\\bigl((I-E)\\Psi_2(\\omega)\\bigr).\n$$\n对 $A\\otimes H$ 上的每个辅助策略 $(\\rho,M)$，是否都存在 $H$ 上的无辅助策略 $(\\sigma,N)$，使得\n$$\nP(\\rho,M;\\mathrm{id}_A\\otimes\\Phi_1,\\mathrm{id}_A\\otimes\\Phi_2)\n\\le P(\\sigma,N;\\Phi_1,\\Phi_2)?\n$$",
+      "title": "Rexiti–Memarzadeh–Mancini 关于正半定 Kraus 表示下辅助纠缠无优势的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204424-38F8-RexitiPositiveKrausSideEntanglement",
+  "review_scope": {
+    "boundary_cases": "The dimensions may be one, Kraus operators may be singular, and effects may be zero or identity. The normalization excludes empty Kraus families in a positive system dimension.",
+    "correspondence": {
+      "conclusion": "Every assisted state and effect has a system-only state and effect attaining at least the same success probability. Optimizing the effect gives the Helstrom expression in Eq. (6).",
+      "correspondence": "The frozen Kraus action, trace-preserving sums, effect complement, trace real parts, prior factors and inequality direction all agree with the corresponding Lean definitions and final proposition.",
+      "definitions": "The target implements complex matrices, positive semidefinite trace-one states, complementary positive effects, finite Kraus sums and the ancilla-first identity lift.",
+      "hypotheses": "Each channel admits a finite Kraus family of positive semidefinite operators whose right Gram sum is identity. The discrimination uses one channel application, equal priors and unconstrained input energy.",
+      "reviewer": "site-review-q1hPqxi0kaKk7WjajL8W4j7kJtNaTisS5u0soFxUAH4",
+      "scope": "The target registers the general finite-dimensional negative clause in Section 7. The positive polar-factor conjecture in the preceding sentence and the phase-damping argument of Section 6 have their own scopes. Section 6 illustrates a same-dimensional ancilla. In the unconstrained finite-dimensional setting its size suffices for the optimization: each pure joint input has Schmidt rank at most the system dimension and its ancillary support and joint effect can be transported to that size. For a mixed input the score for a fixed effect is the convex combination of its pure-component scores.",
+      "source_statement": "The closing paragraph of Section 7, arXiv:2201.00388v2 p. 17, asserts that an identity polar unitary for all Kraus operators precludes a benefit from side entanglement."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines all strategy and channel operations locally. The proof wrapper cites the fixed TrureTuring disproof of the qubit specialization.",
+    "domains": "Both channels share the complex matrix space indexed by Fin d. The auxiliary system is Fin a and the joint index is Fin a × Fin d. The two finite Kraus list lengths are independent.",
+    "nonvacuity": "A singleton identity Kraus family meets the channel hypotheses in every positive system dimension. A coordinate rank-one projector and the zero effect give a valid strategy on each space.",
+    "preparer": "site-publication-8ec84650a26a3f76d1a7c42c9d62baab97870087",
+    "reviewer": "site-review-q1hPqxi0kaKk7WjajL8W4j7kJtNaTisS5u0soFxUAH4",
+    "source_sha256": "32c7291d19aabc82e3a2d59a126ab2bc1afd179bfe957ce90e1902e68f66f993",
+    "target_digest": "db1408137768b78b5b4a0fe41ef9424f5c696366540c77df8f474563306627f2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Milajiguli Rexiti",
+      "Laleh Memarzadeh",
+      "Stefano Mancini"
+    ],
+    "locator": "Section 7, “Concluding remarks”, arXiv v2 p. 17, closing paragraph on side entanglement. “In contrast, if all Kraus operators have simply the identity as unitary part in the polar decomposition, there is no benefit from side entanglement.”",
+    "path": "README.md",
+    "prior_credit": "Rexiti, Memarzadeh, and Mancini pose the conjecture in Section 7. Section 6 gives the authors’ no-advantage argument for their phase-damping model. The fixed TrureTuring declaration gives a counterexample to the general conjecture with two qubit channels, a qubit ancilla, and four positive definite Kraus operators per channel.",
+    "revision": "8ec84650a26a3f76d1a7c42c9d62baab97870087",
+    "sha256": "32c7291d19aabc82e3a2d59a126ab2bc1afd179bfe957ce90e1902e68f66f993"
+  },
+  "source_digest": "32c7291d19aabc82e3a2d59a126ab2bc1afd179bfe957ce90e1902e68f66f993",
+  "sources": {
+    "README.md": {
+      "sha256": "32c7291d19aabc82e3a2d59a126ab2bc1afd179bfe957ce90e1902e68f66f993"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nabbrev RexitiMatrix (ι : Type) := Matrix ι ι ℂ\n\ndef rexitiDensity {ι : Type} [Fintype ι] [DecidableEq ι] (ρ : RexitiMatrix ι) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\ndef rexitiEffect {ι : Type} [Fintype ι] [DecidableEq ι] (M : RexitiMatrix ι) : Prop :=\n  M.PosSemidef ∧ (1 - M).PosSemidef\n\nnoncomputable def rexitiKrausOutput {ι : Type} [Fintype ι] [DecidableEq ι] {n : ℕ}\n    (K : Fin n → RexitiMatrix ι) (ρ : RexitiMatrix ι) : RexitiMatrix ι :=\n  ∑ i, K i * ρ * (K i)ᴴ\n\nnoncomputable def rexitiLiftKraus {d : ℕ} (a : ℕ) (K : RexitiMatrix (Fin d)) :\n    RexitiMatrix (Fin a × Fin d) :=\n  Matrix.kroneckerMap (· * ·) (1 : RexitiMatrix (Fin a)) K\n\nnoncomputable def rexitiSuccess {ι : Type} [Fintype ι] [DecidableEq ι] {n₁ n₂ : ℕ}\n    (K₁ : Fin n₁ → RexitiMatrix ι) (K₂ : Fin n₂ → RexitiMatrix ι)\n    (ρ M : RexitiMatrix ι) : ℝ :=\n  (1 / 2 : ℝ) * (M * rexitiKrausOutput K₁ ρ).trace.re +\n    (1 / 2 : ℝ) * ((1 - M) * rexitiKrausOutput K₂ ρ).trace.re\n\n/-- Every assisted strategy can be matched without an ancilla when both channels have\npositive semidefinite Kraus representations. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d a n₁ n₂ : ℕ), 0 < d → 0 < a →\n    ∀ (K₁ : Fin n₁ → RexitiMatrix (Fin d)) (K₂ : Fin n₂ → RexitiMatrix (Fin d)),\n    (∀ i, (K₁ i).PosSemidef) → (∀ i, (K₂ i).PosSemidef) →\n    (∑ i, (K₁ i)ᴴ * K₁ i) = 1 → (∑ i, (K₂ i)ᴴ * K₂ i) = 1 →\n    ∀ (ρ M : RexitiMatrix (Fin a × Fin d)), rexitiDensity ρ → rexitiEffect M →\n      ∃ (σ N : RexitiMatrix (Fin d)), rexitiDensity σ ∧ rexitiEffect N ∧\n        rexitiSuccess (fun i => rexitiLiftKraus a (K₁ i))\n          (fun i => rexitiLiftKraus a (K₂ i)) ρ M ≤ rexitiSuccess K₁ K₂ σ N\n",
+    "state": "preparing",
+    "target_digest": "db1408137768b78b5b4a0fe41ef9424f5c696366540c77df8f474563306627f2"
+  },
+  "target_id": "proposition"
+}

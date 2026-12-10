@@ -24,6 +24,30 @@
           "value": "本猜想问，能否根据一组 Kraus 表示的极分解，排除纠缠探针提高最优信道区分成功率的可能性。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimensions may be one, Kraus operators may be singular, and effects may be zero or identity. The normalization excludes empty Kraus families in a positive system dimension.",
+        "correspondence": {
+          "conclusion": "Every assisted state and effect has a system-only state and effect attaining at least the same success probability. Optimizing the effect gives the Helstrom expression in Eq. (6).",
+          "correspondence": "The frozen Kraus action, trace-preserving sums, effect complement, trace real parts, prior factors and inequality direction all agree with the corresponding Lean definitions and final proposition.",
+          "definitions": "The target implements complex matrices, positive semidefinite trace-one states, complementary positive effects, finite Kraus sums and the ancilla-first identity lift.",
+          "hypotheses": "Each channel admits a finite Kraus family of positive semidefinite operators whose right Gram sum is identity. The discrimination uses one channel application, equal priors and unconstrained input energy.",
+          "reviewer": "site-review-q1hPqxi0kaKk7WjajL8W4j7kJtNaTisS5u0soFxUAH4",
+          "scope": "The target registers the general finite-dimensional negative clause in Section 7. The positive polar-factor conjecture in the preceding sentence and the phase-damping argument of Section 6 have their own scopes. Section 6 illustrates a same-dimensional ancilla. In the unconstrained finite-dimensional setting its size suffices for the optimization: each pure joint input has Schmidt rank at most the system dimension and its ancillary support and joint effect can be transported to that size. For a mixed input the score for a fixed effect is the convex combination of its pure-component scores.",
+          "source_statement": "The closing paragraph of Section 7, arXiv:2201.00388v2 p. 17, asserts that an identity polar unitary for all Kraus operators precludes a benefit from side entanglement."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines all strategy and channel operations locally. The proof wrapper cites the fixed TrureTuring disproof of the qubit specialization.",
+        "domains": "Both channels share the complex matrix space indexed by Fin d. The auxiliary system is Fin a and the joint index is Fin a × Fin d. The two finite Kraus list lengths are independent.",
+        "evidence": {
+          "audit_sha256": "cbf9bf42b01c3e1ded11cc5610ee26386aa5cf9631c025a4fac5d2e55fd6cf7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e963f37fe87ad1ee735f7a44c418e9276514a7f7bdd96f94e64ea7f8299fd9f"
+        },
+        "nonvacuity": "A singleton identity Kraus family meets the channel hypotheses in every positive system dimension. A coordinate rank-one projector and the zero effect give a valid strategy on each space.",
+        "preparer": "site-publication-8ec84650a26a3f76d1a7c42c9d62baab97870087",
+        "reviewer": "site-review-q1hPqxi0kaKk7WjajL8W4j7kJtNaTisS5u0soFxUAH4",
+        "source_sha256": "32c7291d19aabc82e3a2d59a126ab2bc1afd179bfe957ce90e1902e68f66f993",
+        "target_digest": "db1408137768b78b5b4a0fe41ef9424f5c696366540c77df8f474563306627f2"
+      },
       "source": {
         "authors": [
           "Milajiguli Rexiti",
@@ -36,7 +60,7 @@
         "revision": "8ec84650a26a3f76d1a7c42c9d62baab97870087",
         "sha256": "32c7291d19aabc82e3a2d59a126ab2bc1afd179bfe957ce90e1902e68f66f993"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "db1408137768b78b5b4a0fe41ef9424f5c696366540c77df8f474563306627f2"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is allowed for either space. The strict positivity conditions exclude empty system and ancillary spaces.",
+      "clause": "finite-complex-systems",
+      "conclusion": "The dimension and matrix declarations fix the respective spaces of the strategies compared in the final inequality.",
+      "definitions": "The complex matrix alias uses Fin d for the system, and Fin a × Fin d for the joint space with the ancillary factor first.",
+      "dependencies": "Mathlib supplies complex matrices and finite index types. The definition at lines 18–20 fixes the product convention.",
+      "hypotheses": "The positive dimension conditions are explicit. Both channels use the same system matrix space and have separate Kraus families.",
+      "nonvacuity": "Identity Kraus operators and coordinate rank-one density projectors exist for each allowed choice of dimensions.",
+      "quantifiers": "The universal quantifier ranges over independently chosen positive system and auxiliary dimensions and over the two finite Kraus lengths.",
+      "scope_and_credit": "Section 2 starts with a finite complex system and Section 6 illustrates a same-dimensional ancilla. The frozen statement allows any finite ancilla. Schmidt support compression for pure inputs and linearity for mixed inputs give the same optimized comparison as the same-dimensional setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity can be chosen as a polar factor for singular positive operators. Empty families cannot be complete on a positive-dimensional space.",
+      "clause": "positive-kraus-channels",
+      "conclusion": "Under these premises the target compares the assisted and system-only strategies for the same two realized channels.",
+      "definitions": "The Kraus action sums K X K†. Completeness instead sums the right Gram products K† K. An identity polar unitary is equivalent to positive semidefiniteness.",
+      "dependencies": "Mathlib supplies the adjoint, products, sums and positivity. The definition rexitiKrausOutput at lines 14–16 implements the channel action.",
+      "hypotheses": "Pointwise positivity and right Gram completeness apply separately to both chosen families. The sums give completely positive trace-preserving maps.",
+      "nonvacuity": "A family with the identity as its single Kraus operator satisfies both the positivity and normalization requirements.",
+      "quantifiers": "The two finite Kraus families are independently quantified, with positivity required for every member of each family.",
+      "scope_and_credit": "The chosen-representation interpretation records the Section 7 identity-polar condition, using the Kraus action of Section 2 Eq. (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure and mixed states are included, and the effect conditions allow eigenvalues zero and one as well as the endpoint effects.",
+      "clause": "density-and-effects",
+      "conclusion": "The score uses the first effect and its complementary effect on a valid normalized input state for the two possible outputs.",
+      "definitions": "rexitiDensity is positivity with trace one. rexitiEffect is positivity for the effect and its complement in the identity.",
+      "dependencies": "The matrix trace and the positive semidefinite predicate from Mathlib supply the same notions on both finite index types.",
+      "hypotheses": "These conditions are premises on the assisted variables and conjunctions required of the two unassisted witnesses.",
+      "nonvacuity": "A rank-one coordinate projector gives a density and the zero matrix is a valid binary effect on either positive-dimensional space.",
+      "quantifiers": "The universal assisted strategy and the existential system-only strategy must each satisfy the same state and effect conditions on their respective spaces.",
+      "scope_and_credit": "The state and binary measurement make explicit the experiment of Section 2 and the global measurement on the joint output in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero or identity effect gives one half for trace-preserving channels. Identical outputs give the same value for all effects.",
+      "clause": "equal-prior-success",
+      "conclusion": "The result is the real success probability of the selected strategy. Maximizing over effects gives Section 2 Eq. (6).",
+      "definitions": "The first trace uses the first channel with the effect, and the second uses the second channel with its complement. Each trace enters through its real part.",
+      "dependencies": "rexitiSuccess calls rexitiKrausOutput for each possibility and uses the matrix trace and Complex.re to take the real Born pairings.",
+      "hypotheses": "A single use of the channel and a valid state and effect yield the two Born probabilities averaged with equal prior weights.",
+      "nonvacuity": "Always guessing either candidate is an admissible binary strategy and gives success probability one half with the stated priors.",
+      "quantifiers": "For each pair of Kraus families, the score is evaluated at a specified input state and binary effect, with each channel assigned prior one half.",
+      "scope_and_credit": "Section 2 has equal priors, with the measurement optimized in Eq. (6) and the input optimized in Eq. (8). The frozen formula gives the strategy score before optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional ancilla the joint action reduces to the system action, so the strategy itself gives equality after identifying the spaces.",
+      "clause": "ancilla-lift-and-domination",
+      "conclusion": "The assisted success is on the left of ≤ and the matching system-only success is on the right. Both scores use the same two channels.",
+      "definitions": "The joint matrices use Fin a × Fin d and rexitiLiftKraus takes the Kronecker product of the ancillary identity with the system Kraus operator.",
+      "dependencies": "The identity lift at lines 18–20 implements Section 6 Eq. (64). The score of lines 22–26 is used on both spaces.",
+      "hypotheses": "The assisted input is a density on the joint space and the measurement is a binary effect on that output space. Both domains have unconstrained probe energy.",
+      "nonvacuity": "State and effect sets in finite dimensions are nonempty and compact. The score is continuous and the unassisted optimum is attained, giving the matching witness if there is no optimized gain.",
+      "quantifiers": "Every joint density and effect must admit a system-only density and effect that may depend on the original strategy and both channels.",
+      "scope_and_credit": "Section 6 Eq. (69) compares assisted optimization for phase damping. The Section 7 negative clause motivates the general comparison in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular positive Kraus matrices and one-dimensional systems are included. The fixed upstream counterexample lies in the permitted strictly positive qubit case.",
+      "clause": "section-seven-no-advantage",
+      "conclusion": "The frozen assertion affirms no gain from assistance. A strategy strictly better than all unassisted strategies for a qualifying pair yields the negation.",
+      "definitions": "A qualifying channel has a chosen family whose Kraus operators are all positive semidefinite. The ancillary factor undergoes the identity operation.",
+      "dependencies": "The target uses its own matrix definitions, and the separate proof wrapper uses the fixed upstream theorem to negate the qubit specialization.",
+      "hypotheses": "Each channel meets the quoted identity-polar condition, and the frozen experiment fixes finite dimensions, equal priors and a single use.",
+      "nonvacuity": "The identity channel meets the channel hypotheses. The later qubit refutation supplies a qualifying pair whose assisted strategy has strictly greater success.",
+      "quantifiers": "The target quantifies over all qualifying channel pairs and assisted strategies, and requires an unassisted match for each such strategy.",
+      "scope_and_credit": "The paper authors are credited with the Section 7 assertion and the Section 6 model argument. TrureTuring is credited with the later fixed refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e963f37fe87ad1ee735f7a44c418e9276514a7f7bdd96f94e64ea7f8299fd9f",
+  "repository": "lean4human/L4H-20261209-204424-38F8-RexitiPositiveKrausSideEntanglement",
+  "reviewer_operation": "site-review-q1hPqxi0kaKk7WjajL8W4j7kJtNaTisS5u0soFxUAH4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The closing negative clause of Section 7 is the source assertion. The six anchored clauses account for its complete frozen reading, including both finite complex systems, separately normalized positive Kraus families, states and effects, the equal-prior score, the ancillary identity action and the universal-to-existential comparison. Sections 2 and 6 provide the discrimination and tensor conventions. The preceding positive-polar-factor conjecture is an independent assertion and the phase-damping argument has its own scope and credit.",
+  "source_digest": "32c7291d19aabc82e3a2d59a126ab2bc1afd179bfe957ce90e1902e68f66f993",
+  "target_id": "proposition"
+}
